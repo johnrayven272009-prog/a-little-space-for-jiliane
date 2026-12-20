@@ -15,9 +15,6 @@ body {
     margin: 0;
     min-height: 100vh;
     padding: 25px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: #eee5ff;
     font-family: Georgia, "Times New Roman", serif;
     background:
@@ -26,7 +23,7 @@ body {
         linear-gradient(145deg, #100b20, #21143a 55%, #100b20);
 }
 
-.stars {
+.stars-bg {
     position: fixed;
     inset: 0;
     pointer-events: none;
@@ -39,9 +36,80 @@ body {
         radial-gradient(2px 2px at 58% 88%, #fff 50%, transparent 55%);
 }
 
+/* OPENING SCREEN */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background:
+        radial-gradient(ellipse at 50% 40%, rgba(111,73,164,.3), transparent 55%),
+        linear-gradient(145deg, #100b20, #21143a 55%, #100b20);
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-moon {
+    font-size: 48px;
+    color: #e3d0ff;
+    margin-bottom: 15px;
+    animation: glow 3s infinite alternate;
+}
+
+#intro h1 {
+    font-size: clamp(43px, 9vw, 68px);
+    font-weight: 400;
+    font-style: italic;
+    margin: 0 0 12px;
+    color: #f0e5ff;
+}
+
+#intro p {
+    font: 13px Arial, sans-serif;
+    color: #c5b3df;
+    letter-spacing: .08em;
+    margin-bottom: 35px;
+}
+
+.enter-button {
+    padding: 13px 32px;
+    border: 1px solid rgba(220,195,255,.5);
+    border-radius: 30px;
+    color: #f0e5ff;
+    background: rgba(255,255,255,.07);
+    font: 12px Arial, sans-serif;
+    letter-spacing: .15em;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.enter-button:hover {
+    background: rgba(190,150,255,.2);
+    box-shadow: 0 0 25px rgba(190,150,255,.3);
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 8px #bda3e5; }
+    to { text-shadow: 0 0 30px #c9a5ff; }
+}
+
+/* MAIN CARD */
+
 .card {
     position: relative;
     width: min(700px, 100%);
+    margin: 0 auto;
     padding: clamp(24px, 6vw, 55px);
     border: 1px solid rgba(220,195,255,.22);
     border-radius: 24px;
@@ -79,6 +147,85 @@ h1 {
     font-size: 25px;
     margin: 20px 0 8px;
 }
+
+/* INTERACTIVE STARS */
+
+.star-section {
+    margin: 35px auto 45px;
+    padding: 25px 15px;
+    border-top: 1px solid rgba(220,195,255,.15);
+    border-bottom: 1px solid rgba(220,195,255,.15);
+    text-align: center;
+}
+
+.star-section h2 {
+    font-size: 25px;
+    font-style: italic;
+    font-weight: 400;
+    color: #eee5ff;
+    margin: 0 0 10px;
+}
+
+.star-section .description {
+    color: #ad9bc8;
+    font: 12px Arial, sans-serif;
+    margin-bottom: 28px;
+}
+
+.star-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(15px, 5vw, 35px);
+    margin-bottom: 25px;
+}
+
+.star-button {
+    background: transparent;
+    border: none;
+    color: #d9c5ff;
+    font-size: 34px;
+    cursor: pointer;
+    padding: 8px;
+    transition: .3s;
+    animation: starGlow 2.5s infinite alternate;
+}
+
+.star-button:hover,
+.star-button.active {
+    color: #fff;
+    transform: scale(1.35);
+    text-shadow: 0 0 20px #c99cff;
+}
+
+@keyframes starGlow {
+    from { text-shadow: 0 0 4px #9e7bc8; }
+    to { text-shadow: 0 0 15px #d9baff; }
+}
+
+.message-box {
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    border: 1px solid rgba(220,195,255,.18);
+    border-radius: 15px;
+    background: rgba(255,255,255,.04);
+    color: #e8d9ff;
+    font-size: 16px;
+    line-height: 1.7;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity .4s ease;
+}
+
+.message-box.show {
+    opacity: 1;
+}
+
+/* MUSIC PLAYER */
 
 .player {
     display: flex;
@@ -120,6 +267,8 @@ h1 {
     border-radius: 12px;
 }
 
+/* LETTER */
+
 .letter {
     max-width: 540px;
     margin: 0 auto;
@@ -158,13 +307,30 @@ footer {
     .card {
         border-radius: 18px;
     }
+
+    .star-button {
+        font-size: 30px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+<div class="stars-bg"></div>
+
+<!-- OPENING SCREEN -->
+
+<section id="intro">
+    <div class="intro-moon">☾</div>
+    <h1>A Little Space</h1>
+    <p>take your time, there's no rush</p>
+    <button class="enter-button" onclick="enterSite()">
+        ✦ ENTER ✦
+    </button>
+</section>
+
+<!-- MAIN WEBSITE -->
 
 <main class="card">
 
@@ -180,6 +346,32 @@ footer {
 
     <div class="moon">☾ ✦</div>
 
+    <!-- INTERACTIVE STARS -->
+
+    <section class="star-section">
+
+        <h2>Little things I wanted to say</h2>
+
+        <div class="description">
+            tap a star and let it tell you something
+        </div>
+
+        <div class="star-container">
+
+            <button class="star-button" onclick="showMessage(0, this)" aria-label="Star 1">✦</button>
+            <button class="star-button" onclick="showMessage(1, this)" aria-label="Star 2">✦</button>
+            <button class="star-button" onclick="showMessage(2, this)" aria-label="Star 3">✦</button>
+            <button class="star-button" onclick="showMessage(3, this)" aria-label="Star 4">✦</button>
+            <button class="star-button" onclick="showMessage(4, this)" aria-label="Star 5">✦</button>
+
+        </div>
+
+        <div class="message-box" id="messageBox">
+            choose a star ✦
+        </div>
+
+    </section>
+
     <!-- YOUTUBE MUSIC PLAYER -->
 
     <div class="player">
@@ -190,10 +382,10 @@ footer {
         </div>
 
         <iframe
-    src="https://www.youtube.com/embed/_R3B2Xr8kwQ?autoplay=1&mute=1&loop=1&playlist=_R3B2Xr8kwQ"
-    title="My Kind of Woman - Mac DeMarco"
-    allow="autoplay; encrypted-media; picture-in-picture"
-    allowfullscreen>
+            id="music"
+            title="My Kind of Woman - Mac DeMarco"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen>
         </iframe>
 
     </div>
@@ -274,6 +466,49 @@ footer {
     </footer>
 
 </main>
+
+<script>
+
+/* STAR MESSAGES */
+
+const messages = [
+    "jil i hope i can make it up sayo",
+    "i would forever repent sa nagawa ko",
+    "wala akong pake even if it takes millennia para mapatawad mo ako",
+    "I would change",
+    "papakita ko sa actions ko now on how serious i am"
+];
+
+function showMessage(index, button) {
+    const box = document.getElementById("messageBox");
+    const allStars = document.querySelectorAll(".star-button");
+
+    allStars.forEach(star => star.classList.remove("active"));
+
+    button.classList.add("active");
+
+    box.classList.remove("show");
+
+    setTimeout(() => {
+        box.textContent = messages[index];
+        box.classList.add("show");
+    }, 150);
+}
+
+/* ENTER WEBSITE AND START MUSIC */
+
+function enterSite() {
+
+    const intro = document.getElementById("intro");
+    const music = document.getElementById("music");
+
+    music.src =
+        "https://www.youtube.com/embed/_R3B2Xr8kwQ?autoplay=1&mute=1&loop=1&playlist=_R3B2Xr8kwQ";
+
+    intro.classList.add("hidden");
+}
+
+</script>
 
 </body>
 </html>
