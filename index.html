@@ -10,34 +10,7 @@
 * {
     box-sizing: border-box;
 }
-  
-<script>
-const audio = document.getElementById("music");
-const button = document.getElementById("play");
 
-button.addEventListener("click", async () => {
-    if (audio.paused) {
-        try {
-            await audio.play();
-            button.textContent = "Ⅱ";
-        } catch (error) {
-            console.log("Audio could not play", error);
-        }
-    } else {
-        audio.pause();
-        button.textContent = "▶";
-    }
-});
-
-audio.addEventListener("pause", () => {
-    button.textContent = "▶";
-});
-
-audio.addEventListener("play", () => {
-    button.textContent = "Ⅱ";
-});
-</script>
-  
 body {
     margin: 0;
     min-height: 100vh;
@@ -109,33 +82,21 @@ h1 {
 
 .player {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 12px;
     margin: 22px auto 35px;
-    padding: 12px 17px;
+    padding: 17px;
     max-width: 360px;
     border: 1px solid rgba(220,195,255,.2);
-    border-radius: 999px;
+    border-radius: 20px;
     background: rgba(255,255,255,.045);
     font: 12px Arial, sans-serif;
     color: #d8c8ef;
 }
 
-button {
-    border: 0;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    cursor: pointer;
-    color: #211433;
-    background: #d8c1ff;
-    font-size: 15px;
-}
-
-button:hover {
-    background: #eadcff;
-    transform: scale(1.04);
+.song {
+    text-align: center;
 }
 
 .song strong {
@@ -146,8 +107,17 @@ button:hover {
 }
 
 .song span {
+    display: block;
     color: #b7a5d0;
     font-size: 11px;
+    margin-top: 4px;
+}
+
+.player iframe {
+    width: 100%;
+    height: 100px;
+    border: 0;
+    border-radius: 12px;
 }
 
 .letter {
@@ -210,24 +180,23 @@ footer {
 
     <div class="moon">☾ ✦</div>
 
-    <!-- MUSIC PLAYER -->
+    <!-- YOUTUBE MUSIC PLAYER -->
 
     <div class="player">
-
-        <button id="play" aria-label="Play music">
-            ▶
-        </button>
 
         <div class="song">
             <strong>My Kind of Woman</strong>
             <span>Mac DeMarco</span>
         </div>
 
-    </div>
+        <iframe
+            src="https://www.youtube.com/embed/_R3B2Xr8kwQ"
+            title="My Kind of Woman - Mac DeMarco"
+            allow="encrypted-media; picture-in-picture"
+            allowfullscreen>
+        </iframe>
 
-    <audio id="music" preload="metadata" loop>
-        <source src="audio/my-kind-of-woman.mp3" type="audio/mpeg">
-    </audio>
+    </div>
 
     <!-- LETTER -->
 
@@ -301,45 +270,10 @@ footer {
     </section>
 
     <footer>
-        truly appreciate your time 
+        truly appreciate your time
     </footer>
 
 </main>
-
-<script>
-
-const audio = document.getElementById("music");
-const button = document.getElementById("play");
-
-button.addEventListener("click", async () => {
-
-    if (audio.paused) {
-
-        try {
-            await audio.play();
-            button.textContent = "Ⅱ";
-        } catch (error) {
-            button.textContent = "▶";
-        }
-
-    } else {
-
-        audio.pause();
-        button.textContent = "▶";
-
-    }
-
-});
-
-audio.addEventListener("pause", () => {
-    button.textContent = "▶";
-});
-
-audio.addEventListener("play", () => {
-    button.textContent = "Ⅱ";
-});
-
-</script>
 
 </body>
 </html>
