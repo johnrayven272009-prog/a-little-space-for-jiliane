@@ -1,101 +1,345 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160f2b">
-<title>A Little Space — for Jil</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Space</title>
+
 <style>
-:root{--ink:#f1eee9;--muted:#b9bfd0;--gold:#d8b8f0;--night:#160f2b;--panel:rgba(23,32,57,.72)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 15%,#49336f 0%,#2b1d4b 36%,#160f2b 76%);min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 30%,#fff 99%,transparent),radial-gradient(2px 2px at 42% 62%,#fff 99%,transparent),radial-gradient(1px 1px at 88% 78%,#fff 99%,transparent),radial-gradient(1px 1px at 24% 84%,#fff 99%,transparent);background-size:260px 220px}
-.moon{position:absolute;top:68px;right:12%;width:74px;height:74px;border-radius:50%;background:#eadcf8;box-shadow:0 0 48px #d9b8ff66}
-.moon:after{content:"";position:absolute;top:-9px;left:21px;width:70px;height:70px;border-radius:50%;background:#38245b}
-main{position:relative;width:min(720px,92%);margin:auto;padding:90px 0 70px}
-.eyebrow{letter-spacing:.22em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold);text-align:center}
-h1{font-size:clamp(48px,10vw,82px);font-weight:400;text-align:center;margin:17px 0 10px;letter-spacing:-.045em}
-.subtitle{text-align:center;color:var(--muted);font-style:italic;font-size:17px;margin:0 auto 35px}
-.player{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 55px;padding:13px 17px;width:fit-content;border:1px solid #d9b8ff30;border-radius:999px;background:#d9b8ff0b;font:12px Arial,sans-serif;color:var(--muted)}
-button,.file-label{border:1px solid #d8c69e66;background:#d8c69e14;color:var(--ink);padding:10px 15px;border-radius:999px;cursor:pointer;font:12px Arial,sans-serif}
-button:hover,.file-label:hover{background:#d8c69e2b}
-input[type=file]{display:none}
-section{margin:22px 0;padding:30px clamp(20px,5vw,42px);border:1px solid #d9b8ff26;border-radius:18px;background:var(--panel);backdrop-filter:blur(8px);box-shadow:0 18px 60px #0002}
-.section-label{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);margin:0 0 17px}
-h2{font-size:27px;font-weight:400;margin:0 0 20px}
-p{font-size:17px;line-height:1.85;color:#e2e4eb;margin:0 0 15px}
-p:last-child{margin-bottom:0}
-.signature{font-style:italic;color:var(--gold);margin-top:24px}
-.note{font:12px/1.7 Arial,sans-serif;color:#aeb6c9;text-align:center;margin:28px auto 0;max-width:500px}
-footer{text-align:center;color:#9fa9bf;font:11px Arial,sans-serif;letter-spacing:.08em;margin-top:48px}
-.fade{animation:rise 1.2s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{animation:none}}
+* {
+    box-sizing: border-box;
+}
+  
+<script>
+const audio = document.getElementById("music");
+const button = document.getElementById("play");
+
+button.addEventListener("click", async () => {
+    if (audio.paused) {
+        try {
+            await audio.play();
+            button.textContent = "Ⅱ";
+        } catch (error) {
+            console.log("Audio could not play", error);
+        }
+    } else {
+        audio.pause();
+        button.textContent = "▶";
+    }
+});
+
+audio.addEventListener("pause", () => {
+    button.textContent = "▶";
+});
+
+audio.addEventListener("play", () => {
+    button.textContent = "Ⅱ";
+});
+</script>
+  
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 25px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #eee5ff;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+        radial-gradient(ellipse at 18% 12%, rgba(132,88,194,.28), transparent 38%),
+        radial-gradient(ellipse at 82% 78%, rgba(91,62,157,.25), transparent 40%),
+        linear-gradient(145deg, #100b20, #21143a 55%, #100b20);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .65;
+    background-image:
+        radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 55%),
+        radial-gradient(1px 1px at 75% 18%, #fff 50%, transparent 55%),
+        radial-gradient(1.5px 1.5px at 86% 62%, #fff 50%, transparent 55%),
+        radial-gradient(1px 1px at 28% 78%, #fff 50%, transparent 55%),
+        radial-gradient(2px 2px at 58% 88%, #fff 50%, transparent 55%);
+}
+
+.card {
+    position: relative;
+    width: min(700px, 100%);
+    padding: clamp(24px, 6vw, 55px);
+    border: 1px solid rgba(220,195,255,.22);
+    border-radius: 24px;
+    background: rgba(22,14,40,.82);
+    box-shadow: 0 24px 90px rgba(0,0,0,.38);
+    backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+    text-align: center;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #bda3e5;
+    font: 11px Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(40px, 8vw, 60px);
+    font-weight: 400;
+    font-style: italic;
+    margin: 13px 0 7px;
+    color: #f0e5ff;
+}
+
+.subtitle {
+    text-align: center;
+    color: #bdaed2;
+    font: 13px Arial, sans-serif;
+}
+
+.moon {
+    text-align: center;
+    color: #d9c5ff;
+    font-size: 25px;
+    margin: 20px 0 8px;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 22px auto 35px;
+    padding: 12px 17px;
+    max-width: 360px;
+    border: 1px solid rgba(220,195,255,.2);
+    border-radius: 999px;
+    background: rgba(255,255,255,.045);
+    font: 12px Arial, sans-serif;
+    color: #d8c8ef;
+}
+
+button {
+    border: 0;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    color: #211433;
+    background: #d8c1ff;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #eadcff;
+    transform: scale(1.04);
+}
+
+.song strong {
+    display: block;
+    color: #f0e5ff;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.song span {
+    color: #b7a5d0;
+    font-size: 11px;
+}
+
+.letter {
+    max-width: 540px;
+    margin: 0 auto;
+    color: #e2d7f0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.letter p {
+    margin: 0 0 17px;
+}
+
+.letter .hello {
+    color: #fff;
+    font-size: 19px;
+}
+
+.signoff {
+    margin-top: 27px !important;
+    color: #d9c3ff;
+}
+
+footer {
+    text-align: center;
+    color: #8e7ba9;
+    font: 10px Arial, sans-serif;
+    letter-spacing: .12em;
+    margin-top: 36px;
+}
+
+@media(max-width:480px) {
+    .letter {
+        font-size: 15px;
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+}
 </style>
 </head>
+
 <body>
-<div class="moon" aria-hidden="true"></div>
-<main>
-  <header class="fade">
-    <div class="eyebrow">a quiet letter · no need to reply</div>
-    <h1>A Little Space</h1>
-    <p class="subtitle">for Jil, with honesty and respect</p>
-    <div class="player">
-      <span>♫ a soft song, if you want</span>
-      <label class="file-label" for="song">Choose audio</label>
-      <input id="song" type="file" accept="audio/*">
-      <button id="play" type="button" disabled>Play</button>
-      <button id="pause" type="button" disabled>Pause</button>
-      <audio id="audio" loop></audio>
+
+<div class="stars"></div>
+
+<main class="card">
+
+    <div class="eyebrow">
+        a little something for you
     </div>
-  </header>
 
-  <section class="fade">
-    <div class="section-label">01 · what i need to say</div>
-    <h2>I'm sorry, Jil.</h2>
-    <p>I've been thinking about what happened, and I want to apologize properly. I tried to make you talk to me even when you were avoiding me. When I blocked your way and didn't let you walk away, I crossed a boundary. That wasn't okay.</p>
-    <p>Whatever I was feeling, I should never have made you feel trapped, uncomfortable, or scared. I won't use my feelings as an excuse. You deserved to have your space respected.</p>
-  </section>
+    <h1>A Little Space</h1>
 
-  <section class="fade">
-    <div class="section-label">02 · what i understand now</div>
-    <h2>You don't owe me a conversation.</h2>
-    <p>I understand that you have every right to say no, walk away, or choose not to talk. I should have listened to that instead of pushing for the conversation I wanted.</p>
-    <p>I'm sorry for touching you in ways that felt too rough or unwanted, too. I should have respected your comfort and personal space.</p>
-  </section>
+    <div class="subtitle">
+        a letter for Jil
+    </div>
 
-  <section class="fade">
-    <div class="section-label">03 · what i'll do differently</div>
-    <h2>I'll give you room.</h2>
-    <p>I won't block your way, follow you, touch you, or keep trying to get your attention. I won't ask other people to speak for me or pressure you to forgive me. If you don't want contact, I'll respect that.</p>
-    <p>I'll work on changing this because it's the right thing to do, not because it guarantees that things will go back to how they were.</p>
-  </section>
+    <div class="moon">☾ ✦</div>
 
-  <section class="fade">
-    <div class="section-label">04 · no expectations</div>
-    <h2>Take the time you need.</h2>
-    <p>You don't have to reply to this, forgive me, or make me feel better. You don't need to decide anything right now. I only wanted to acknowledge what I did and say that I'm genuinely sorry.</p>
-    <p>I hope you feel safe and comfortable, whether or not we ever talk about this again.</p>
-    <p class="signature">— Costa</p>
-  </section>
+    <!-- MUSIC PLAYER -->
 
-  <p class="note">The music is optional. Choose an audio file on your device if you'd like; nothing is uploaded. Please only share this once if she is comfortable receiving it, and don't use it to get around a request for space.</p>
-  <footer>made with care · and with room to breathe</footer>
+    <div class="player">
+
+        <button id="play" aria-label="Play music">
+            ▶
+        </button>
+
+        <div class="song">
+            <strong>My Kind of Woman</strong>
+            <span>Mac DeMarco</span>
+        </div>
+
+    </div>
+
+    <audio id="music" preload="metadata" loop>
+        <source src="audio/my-kind-of-woman.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LETTER -->
+
+    <section class="letter">
+
+        <p class="hello">hi jil,</p>
+
+        <p>
+        i've been thinking a lot about what happened, and honestly,
+        i don't think a simple sorry is enough to acknowledge everything.
+        i want to take full accountability for what i did and how i handled things.
+        </p>
+
+        <p>
+        i'm sorry for the way i approached you, for the pressure i made you feel,
+        and for not knowing when to stop and give you the space you needed.
+        i got too caught up in my own feelings and sa kagustuhan kong maayos
+        yung things between us that i failed to consider how everything
+        was affecting you.
+        </p>
+
+        <p>
+        and most especially, i'm sorry for making you cry.
+        knowing na naging dahilan ako kung bakit ka nasaktan is something
+        i really regret nawasak ako nung nakita kita umiyak. you didn't deserve to be put in that position,
+        especially not because of someone who was supposed to make you
+        feel comfortable.
+        </p>
+
+        <p>
+        i know i can't take back what happened, and i won't pretend
+        na hindi ganun kalaki yung naging effect ng actions ko.
+        i should've listened more, understood your boundaries,
+        and considered your feelings instead of letting my emotions
+        take over.
+        </p>
+
+        <p>
+        i also want to make it clear na hindi mo responsibility
+        na intindihin ako just because i have feelings for you.
+        hindi mo kailangan suklian yung efforts ko, give me another chance,
+        or make me feel better about what happened.
+        my feelings are mine to handle, and i should've known
+        how to handle them properly.
+        </p>
+
+        <p>
+        i'm not writing this to ask for forgiveness or to expect things
+        to go back to how they were. i just don't want to leave everything
+        unacknowledged. you deserve to hear an apology that doesn't come
+        with excuses or expectations.
+        </p>
+
+        <p>
+        thank you for the time, memories, and little moments na naging part ka.
+        despite everything, i genuinely appreciate having you in my life.
+        </p>
+
+        <p>
+        i know words won't immediately change anything, so i'll let my
+        actions show that i understand what i've done.
+        i'll respect your space, your feelings, and i will wait for you even if it takes years pa po.
+        </p>
+
+        <p class="signoff">
+        i'm genuinely sorry, jil. for everything.
+        <br><br>
+        take care always.
+        </p>
+
+    </section>
+
+    <footer>
+        truly appreciate your time 
+    </footer>
+
 </main>
+
 <script>
-const picker=document.getElementById('song'), audio=document.getElementById('audio');
-const play=document.getElementById('play'), pause=document.getElementById('pause');
-let currentUrl=null;
-picker.addEventListener('change',()=>{
-  if(currentUrl) URL.revokeObjectURL(currentUrl);
-  const file=picker.files && picker.files[0];
-  if(!file) return;
-  currentUrl=URL.createObjectURL(file); audio.src=currentUrl;
-  play.disabled=false; pause.disabled=false;
+
+const audio = document.getElementById("music");
+const button = document.getElementById("play");
+
+button.addEventListener("click", async () => {
+
+    if (audio.paused) {
+
+        try {
+            await audio.play();
+            button.textContent = "Ⅱ";
+        } catch (error) {
+            button.textContent = "▶";
+        }
+
+    } else {
+
+        audio.pause();
+        button.textContent = "▶";
+
+    }
+
 });
-play.addEventListener('click',()=>audio.play().catch(()=>{}));
-pause.addEventListener('click',()=>audio.pause());
+
+audio.addEventListener("pause", () => {
+    button.textContent = "▶";
+});
+
+audio.addEventListener("play", () => {
+    button.textContent = "Ⅱ";
+});
+
 </script>
+
 </body>
 </html>
